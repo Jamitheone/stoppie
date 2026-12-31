@@ -16,14 +16,17 @@ with sync_playwright() as p:
         pg.wait_for_function('navigator.serviceWorker.ready.then(r=>!!r.active)'); pg.reload(); pg.wait_for_function('window.__stoppie && window.__stoppie.tick > 5')
         m = json.loads(pg.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.text())"))
         sw = pg.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!(r&&r.active))")
+        play = lambda: (pg.wait_for_selector('#menu .go'), pg.wait_for_timeout(420), pg.click('[data-a=play]'))
+        play(); pg.wait_for_timeout(300); waits = pg.evaluate('!__stoppie.ready && !__stoppie.model.over')
         # keyboard: hold space -> wheelie (angle>0) ; then release -> goes negative
         pg.keyboard.down('Space'); pg.wait_for_timeout(300); a1 = pg.evaluate('__stoppie.model.angle'); pg.keyboard.up('Space')
         pg.wait_for_function('__stoppie.model.over', timeout=5000); a2 = pg.evaluate('__stoppie.model.angle')
-        # let it crash, then touch restarts and holds
+        # crash returns to the menu, play again, touch starts and holds
+        play()
         pg.mouse.move(w / 2, h / 2); pg.mouse.down(); pg.wait_for_timeout(300); a3 = pg.evaluate('__stoppie.model.angle'); over3 = pg.evaluate('__stoppie.model.over'); pg.mouse.up()
         ctx.set_offline(True); pg.reload(); pg.wait_for_function('window.__stoppie && window.__stoppie.tick > 5'); ctx.set_offline(False)
         pg.screenshot(path=f'oracle_{w}x{h}.png')
-        ok = not errs and sw and m['name'] == 'Stoppie' and a1 > 0 and a2 < 0 and a3 > 0 and not over3
+        ok = waits and not errs and sw and m['name'] == 'Stoppie' and a1 > 0 and a2 < 0 and a3 > 0 and not over3
         bad += not ok
         print(f'{w}x{h}: console_errors={len(errs)} {errs} manifest={m["name"]!r} sw_active={sw} key_hold_angle={a1:.2f} release_crash_angle={a2:.2f} touch_restart_angle={a3:.2f} offline_reload=ok -> {"PASS" if ok else "FAIL"}')
     b.close()

@@ -2,10 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Stoppie</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#171a29">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <style>
-html,body{margin:0;height:100%;background:#171a29;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-canvas{display:block;width:100%;height:100%}
+:root{--bg:#10121e;--ink:#fff;--hot:#ff9500;--on:#241200;--gold:#ffd23f}
+html,body{margin:0;height:100%;background:#171a29;overflow:hidden;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{touch-action:none;display:block;width:100%;height:100%}
 </style></head><body><canvas id="c" aria-label="Stoppie game. Hold space or touch for wheelie, release for stoppie."></canvas>
-<a href="https://thestaleysocial.com/tracker-kit" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));font:12px system-ui;color:#c9cde0;opacity:.7;touch-action:auto">Tracker Kit, free</a>
-<script src="engine.js"></script><script src="app.js"></script></body></html>
+<script src="engine.js"></script><script type="module" src="app.js"></script></body></html>
